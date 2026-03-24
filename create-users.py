@@ -11,7 +11,7 @@
 # sys is used to read input line by line from createusers.input
 import os
 import re
-impoort sys
+import sys
 
 def main():
     for line in sys.stdin:
@@ -40,8 +40,8 @@ def main():
         cmd = "/usr/sbin/adduser --disabled-password --gecos '%s' %s" % (gecos,username)
 
         # For a dry run, leave these commented so the script only shows what it would do without actually creating accounts on the system.
-        #print(cmd)
-        #os.system(cmd)
+        print(cmd)
+        os.system(cmd)
 
 	# Print a status message so the user knows the next step is setting the password.
         print("==> Setting the password for %s..." % (username))
@@ -50,17 +50,16 @@ def main():
         cmd = "/bin/echo -ne '%s\n%s' | /usr/bin/sudo /usr/bin/passwd %s" % (password,password,username)
 
 	# For a dry run, leave these commented so the script does not actually change any account passwords yet.
-        #print(cmd)
-        #os.system(cmd)
+        print(cmd)
+        os.system(cmd)
 
         for group in groups:
-            #REPLACE THIS COMMENT with one that answers "What is this IF statement looking for and why? If group !='-' what happens?"
             # A dash means no group assignment is needed. Any other value is treated as a real group name and the user is added to it once comments are removed.
             if group != '-':
                 print("==> Assigning %s to the %s group..." % (username,group))
                 cmd = "/usr/sbin/adduser %s %s" % (username,group)
-                #print(cmd)
-                #os.system(cmd)
+                print(cmd)
+                os.system(cmd)
 
 if __name__ == '__main__':
     main()
